@@ -1,0 +1,42 @@
+﻿@model VetCare.WebUI.ViewModels.AppointmentViewModel
+
+@{
+    ViewData["Title"] = "Yeni Randevu";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            Yeni Randevu
+        </h2>
+
+        <p class="text-muted">
+            Hasta için yeni bir veteriner hekim randevusu oluşturun.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-area="Admin"
+                  asp-controller="Appointments"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <partial name="_AppointmentForm"
+                         model="Model" />
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

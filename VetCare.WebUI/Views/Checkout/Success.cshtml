@@ -1,0 +1,106 @@
+﻿@model VetCare.Entities.Concrete.Order
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Siparişiniz Alındı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<section class="order-success-section">
+
+    <div class="container">
+
+        <div class="order-success-card">
+
+            <div class="order-success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <span class="eyebrow">
+                TEŞEKKÜR EDERİZ
+            </span>
+
+            <h1>Siparişiniz Alındı!</h1>
+
+            <p>
+                Test ödeme işleminiz başarıyla tamamlandı.
+                VetCare'i tercih ettiğiniz için teşekkür ederiz.
+            </p>
+
+            <div class="order-success-info">
+
+                <div>
+                    <span>Sipariş Numarası</span>
+                    <strong>@Model.OrderNumber</strong>
+                </div>
+
+                <div>
+                    <span>Alıcı</span>
+                    <strong>@Model.RecipientName</strong>
+                </div>
+
+                <div>
+                    <span>Teslimat Adresi</span>
+                    <strong>
+                        @Model.District / @Model.City
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Sipariş Toplamı</span>
+                    <strong>
+                        @Model.TotalAmount.ToString("N2", culture) TL
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Ödeme</span>
+                    <strong class="text-success">
+                        Test ödeme başarılı
+                    </strong>
+                </div>
+
+            </div>
+
+            <a asp-area=""
+               asp-controller="Orders"
+               asp-action="Index"
+               class="vc-btn vc-btn-primary w-100">
+
+                <i class="bi bi-box-seam"></i>
+
+                Siparişlerimi Görüntüle
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+            <a asp-area=""
+               asp-controller="Shop"
+               asp-action="Index"
+               class="vc-btn vc-btn-outline w-100 mt-3">
+
+                <i class="bi bi-bag"></i>
+
+                Alışverişe Devam Et
+
+            </a>
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               class="vc-btn vc-btn-outline w-100 mt-3">
+
+                <i class="bi bi-house"></i>
+
+                Ana Sayfaya Dön
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

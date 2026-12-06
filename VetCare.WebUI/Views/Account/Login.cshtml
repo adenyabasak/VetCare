@@ -1,0 +1,86 @@
+﻿@model VetCare.WebUI.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <h2 class="text-center fw-bold mb-2">
+                        VetCare
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Hesabınıza giriş yapın
+                    </p>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-controller="Account"
+                          asp-action="Login"
+                          method="post">
+
+                        <input asp-for="ReturnUrl"
+                               type="hidden" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label"></label>
+                            <input asp-for="Email"
+                                   class="form-control" />
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label"></label>
+                            <input asp-for="Password"
+                                   class="form-control" />
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+                            <label asp-for="RememberMe"
+                                   class="form-check-label"></label>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100 py-2">
+                            Giriş Yap
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        Hesabınız yok mu?
+                        <a asp-action="Register"
+                           class="text-success fw-semibold">
+                            Kayıt Ol
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

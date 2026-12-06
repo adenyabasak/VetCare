@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="VetCare.Business/VetCare.Business.csproj" />
+  <Project Path="VetCare.DataAccess/VetCare.DataAccess.csproj" />
+  <Project Path="VetCare.Entities/VetCare.Entities.csproj" />
+  <Project Path="VetCare.WebAPI/VetCare.WebAPI.csproj" />
+  <Project Path="VetCare.WebUI/VetCare.WebUI.csproj" />
+</Solution>

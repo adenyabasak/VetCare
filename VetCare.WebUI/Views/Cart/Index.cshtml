@@ -1,0 +1,332 @@
+﻿@model VetCare.Entities.Concrete.Cart?
+@using System.Globalization
+@using VetCare.Entities.Concrete
+
+@{
+    ViewData["Title"] = "Alışveriş Sepetim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    var items = Model?.CartItems.ToList()
+        ?? new List<CartItem>();
+
+    var total = items.Sum(x =>
+        x.Quantity * x.Product.Price);
+
+    var canCheckout = items.Any() &&
+        items.All(x =>
+            x.Product.IsActive &&
+            x.Product.Category.IsActive &&
+            x.Quantity > 0 &&
+            x.Product.StockQuantity >= x.Quantity &&
+            x.Product.Price > 0);
+}
+
+<section class="cart-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">VETCARE PET SHOP</span>
+
+            <h2>Alışveriş Sepetim</h2>
+
+            <p>
+                Sepetinizde @items.Sum(x => x.Quantity) adet ürün bulunuyor.
+            </p>
+
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (!items.Any())
+        {
+            <div class="shop-empty">
+
+                <i class="bi bi-bag"></i>
+
+                <h4>Sepetiniz henüz boş</h4>
+
+                <p>
+                    Dostunuzun ihtiyaçlarını keşfetmeye başlayın.
+                </p>
+
+                <a asp-area=""
+                   asp-controller="Shop"
+                   asp-action="Index"
+                   class="vc-btn vc-btn-primary">
+
+                    Alışverişe Başla
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="cart-panel">
+
+                        <div class="cart-panel-header">
+
+                            <h5>Sepetimdeki Ürünler</h5>
+
+                            <form asp-area=""
+                                  asp-controller="Cart"
+                                  asp-action="Clear"
+                                  method="post"
+                                  onsubmit="return confirm('Sepetiniz temizlensin mi?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="cart-remove">
+
+                                    <i class="bi bi-trash"></i>
+                                    Sepeti Temizle
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        @foreach (var item in items)
+                        {
+                            var available =
+                                item.Product.IsActive &&
+                                item.Product.Category.IsActive &&
+                                item.Quantity > 0 &&
+                                item.Product.StockQuantity >= item.Quantity &&
+                                item.Product.Price > 0;
+
+                            <div class="cart-item">
+
+                                <a asp-area=""
+                                   asp-controller="Shop"
+                                   asp-action="Details"
+                                   asp-route-id="@item.ProductId"
+                                   class="cart-image">
+
+                                    @if (!string.IsNullOrWhiteSpace(item.Product.ImageUrl))
+                                    {
+                                        <img src="@Url.Content(item.Product.ImageUrl)"
+                                             alt="@item.Product.Name" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-box-seam"></i>
+                                    }
+
+                                </a>
+
+                                <div class="cart-item-info">
+
+                                    <span class="product-category">
+                                        @item.Product.Category.Name
+                                    </span>
+
+                                    <h6>@item.Product.Name</h6>
+
+                                    <small class="text-muted">
+                                        @item.Product.Brand
+                                    </small>
+
+                                    <div class="cart-unit-price">
+                                        @item.Product.Price.ToString("N2", culture) TL
+                                    </div>
+
+                                    @if (!available)
+                                    {
+                                        <small class="text-danger">
+                                            Ürün veya stok durumunu kontrol ediniz.
+                                        </small>
+                                    }
+
+                                    <form asp-area=""
+                                          asp-controller="Cart"
+                                          asp-action="Remove"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="cartItemId"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="cart-remove">
+
+                                            <i class="bi bi-trash"></i>
+                                            Kaldır
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <div class="cart-quantity">
+
+                                    @if (item.Product.IsActive &&
+                                         item.Product.Category.IsActive &&
+                                         item.Product.StockQuantity > 0)
+                                    {
+                                        <form asp-area=""
+                                              asp-controller="Cart"
+                                              asp-action="Update"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="cartItemId"
+                                                   value="@item.Id" />
+
+                                            <input type="number"
+                                                   name="quantity"
+                                                   min="1"
+                                                   max="@item.Product.StockQuantity"
+                                                   value="@item.Quantity"
+                                                   required
+                                                   aria-label="Ürün adedi"
+                                                   class="form-control" />
+
+                                            <button type="submit"
+                                                    class="cart-update">
+                                                Güncelle
+                                            </button>
+
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span>@item.Quantity adet</span>
+                                    }
+
+                                </div>
+
+                                <div class="cart-item-total">
+                                    @((item.Product.Price * item.Quantity).ToString("N2", culture)) TL
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <a asp-area=""
+                       asp-controller="Shop"
+                       asp-action="Index"
+                       class="vc-btn vc-btn-outline mt-4">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Alışverişe Devam Et
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="cart-summary">
+
+                        <h5>Sipariş Özeti</h5>
+
+                        <div class="summary-row">
+                            <span>Ürün Adedi</span>
+                            <strong>
+                                @items.Sum(x => x.Quantity)
+                            </strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Ara Toplam</span>
+                            <strong>
+                                @total.ToString("N2", culture) TL
+                            </strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Kargo</span>
+                            <strong class="text-success">
+                                Ücretsiz
+                            </strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="summary-total">
+
+                            <span>Genel Toplam</span>
+
+                            <strong>
+                                @total.ToString("N2", culture) TL
+                            </strong>
+
+                        </div>
+
+                        @if (canCheckout)
+                        {
+                            <a asp-area=""
+                               asp-controller="Checkout"
+                               asp-action="Index"
+                               class="vc-btn vc-btn-primary w-100 mt-4">
+
+                                Ödemeye Geç
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning mt-3">
+
+                                Sepetinizde satışa uygun olmayan
+                                veya stok miktarı yetersiz ürün bulunuyor.
+                                Lütfen sepetinizi güncelleyiniz.
+
+                            </div>
+
+                            <button type="button"
+                                    class="vc-btn vc-btn-primary w-100"
+                                    disabled>
+
+                                Ödemeye Geç
+
+                            </button>
+                        }
+
+                        <div class="cart-secure">
+                            <i class="bi bi-shield-check"></i>
+                            Hesabınıza özel alışveriş sepeti
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>

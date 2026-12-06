@@ -1,0 +1,423 @@
+﻿@model VetCare.WebUI.ViewModels.ShopViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Pet Shop";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="shop-hero">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-7">
+
+                <span class="hero-label">
+                    <i class="bi bi-heart"></i>
+                    SEVGİYLE, PATİLİ DOSTLARIMIZA
+                </span>
+
+                <h1>
+                    Onlar için her şeyin
+                    <span>en iyisi.</span>
+                </h1>
+
+                <p>
+                    Dostunuzun sağlıklı ve mutlu bir yaşam
+                    sürmesi için ihtiyaç duyduğu ürünleri keşfedin.
+                </p>
+
+                <a href="#shop-products"
+                   class="vc-btn vc-btn-primary">
+
+                    Alışverişi Keşfet
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="hero-art">
+
+                    <div class="hero-art-circle">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <div class="hero-floating-card">
+
+                        <i class="bi bi-heart-fill"></i>
+
+                        <div>
+                            <strong>Sevgiyle seçildi</strong>
+                            <small>Minik dostlarımız için</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="shop-benefits">
+
+    <div class="container">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="benefit-item">
+
+                    <i class="bi bi-heart-pulse"></i>
+
+                    <div>
+                        <strong>Sağlık ve Bakım</strong>
+                        <small>Dostunuzun ihtiyaçlarına özel</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="benefit-item">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <div>
+                        <strong>Ürün Çeşitliliği</strong>
+                        <small>Her ihtiyaca uygun seçenekler</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="benefit-item">
+
+                    <i class="bi bi-bag-heart"></i>
+
+                    <div>
+                        <strong>Kolay Alışveriş</strong>
+                        <small>Pratik alışveriş deneyimi</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="shop-section" id="shop-products">
+
+    <div class="container">
+
+        <div class="d-flex flex-wrap
+            justify-content-between
+            align-items-center gap-3 mb-4">
+
+            <div class="section-heading mb-0">
+
+                <span class="eyebrow">
+                    VETCARE PET SHOP
+                </span>
+
+                <h2>Dostunuzun ihtiyaçları</h2>
+
+                <p>
+                    Mama, bakım, oyuncak ve çok daha fazlası.
+                </p>
+
+            </div>
+
+            @if (User.Identity?.IsAuthenticated == true &&
+                 User.IsInRole("Customer"))
+            {
+                <a asp-area=""
+                   asp-controller="Orders"
+                   asp-action="Index"
+                   class="vc-btn vc-btn-outline">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Siparişlerime Git
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+            }
+
+        </div>
+
+        <form asp-area=""
+              asp-controller="Shop"
+              asp-action="Index"
+              method="get">
+
+            <div class="row g-4">
+
+                <aside class="col-lg-3">
+
+                    <div class="shop-filter">
+
+                        <div class="filter-heading">
+
+                            <h5>Filtreler</h5>
+
+                            <i class="bi bi-sliders"></i>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="categoryId">
+                                Kategoriler
+                            </label>
+
+                            <select id="categoryId"
+                                    name="categoryId"
+                                    class="form-select">
+
+                                <option value="">
+                                    Tüm Kategoriler
+                                </option>
+
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <option value="@category.Id"
+                                            selected="@(Model.CategoryId == category.Id)">
+
+                                        @category.Name
+
+                                    </option>
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="brand">Marka</label>
+
+                            <select id="brand"
+                                    name="brand"
+                                    class="form-select">
+
+                                <option value="">
+                                    Tüm Markalar
+                                </option>
+
+                                @foreach (var brand in Model.Brands)
+                                {
+                                    <option value="@brand"
+                                            selected="@(Model.Brand == brand)">
+
+                                        @brand
+
+                                    </option>
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label>Fiyat Aralığı (TL)</label>
+
+                            <div class="row g-2">
+
+                                <div class="col-6">
+
+                                    <input type="number"
+                                           name="minPrice"
+                                           min="0"
+                                           step="0.01"
+                                           value="@(Model.MinPrice?.ToString(CultureInfo.InvariantCulture))"
+                                           class="form-control"
+                                           aria-label="Minimum fiyat"
+                                           placeholder="Min." />
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <input type="number"
+                                           name="maxPrice"
+                                           min="0"
+                                           step="0.01"
+                                           value="@(Model.MaxPrice?.ToString(CultureInfo.InvariantCulture))"
+                                           class="form-control"
+                                           aria-label="Maksimum fiyat"
+                                           placeholder="Max." />
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="vc-btn vc-btn-primary w-100">
+
+                            Filtreleri Uygula
+
+                        </button>
+
+                        <a asp-area=""
+                           asp-controller="Shop"
+                           asp-action="Index"
+                           class="clear-filters">
+
+                            Filtreleri Temizle
+
+                        </a>
+
+                    </div>
+
+                </aside>
+
+                <div class="col-lg-9">
+
+                    <div class="shop-toolbar">
+
+                        <div class="search-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input type="search"
+                                   name="search"
+                                   value="@Model.Search"
+                                   aria-label="Ürün ara"
+                                   placeholder="Ürün veya marka ara..." />
+
+                            <button type="submit"
+                                    class="search-submit">
+
+                                Ara
+
+                            </button>
+
+                        </div>
+
+                        <select name="sort"
+                                class="form-select sort-select"
+                                aria-label="Ürün sıralaması"
+                                onchange="this.form.submit()">
+
+                            <option value="default"
+                                    selected="@(Model.Sort == "default")">
+
+                                Önerilen
+
+                            </option>
+
+                            <option value="price-asc"
+                                    selected="@(Model.Sort == "price-asc")">
+
+                                En Düşük Fiyat
+
+                            </option>
+
+                            <option value="price-desc"
+                                    selected="@(Model.Sort == "price-desc")">
+
+                                En Yüksek Fiyat
+
+                            </option>
+
+                            <option value="name-asc"
+                                    selected="@(Model.Sort == "name-asc")">
+
+                                Ürün Adı (A-Z)
+
+                            </option>
+
+                            <option value="newest"
+                                    selected="@(Model.Sort == "newest")">
+
+                                En Yeni Ürünler
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div asp-validation-summary="All"
+                         class="text-danger">
+                    </div>
+
+                    <div class="result-count">
+
+                        @Model.Products.Count ürün listeleniyor
+
+                    </div>
+
+                    @if (Model.Products.Any())
+                    {
+                        <div class="row g-4">
+
+                            @foreach (var product in Model.Products)
+                            {
+                                <div class="col-sm-6 col-xl-4">
+
+                                    <partial name="_ProductCard"
+                                             model="product" />
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="shop-empty">
+
+                            <i class="bi bi-search"></i>
+
+                            <h4>Ürün bulunamadı</h4>
+
+                            <p>
+                                Arama kriterlerinizi değiştirmeyi deneyin.
+                            </p>
+
+                            <a asp-area=""
+                               asp-controller="Shop"
+                               asp-action="Index"
+                               class="vc-btn vc-btn-primary">
+
+                                Tüm Ürünleri Gör
+
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>

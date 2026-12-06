@@ -1,0 +1,403 @@
+﻿@model VetCare.Business.DTOs.CheckoutDto
+@using VetCare.Entities.Concrete
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    var cart = ViewBag.Cart as Cart;
+
+    var items = cart?.CartItems.ToList()
+        ?? new List<CartItem>();
+
+    var total = items.Sum(x =>
+        x.Product.Price * x.Quantity);
+
+    var canCheckout = items.Any() &&
+        items.All(x =>
+            x.Product.IsActive &&
+            x.Product.Category.IsActive &&
+            x.Quantity > 0 &&
+            x.Product.StockQuantity >= x.Quantity &&
+            x.Product.Price > 0);
+}
+
+<section class="checkout-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">VETCARE PET SHOP</span>
+
+            <h2>Siparişinizi Tamamlayın</h2>
+
+            <p>
+                Teslimat bilgilerinizi girerek
+                alışverişinizi tamamlayabilirsiniz.
+            </p>
+
+        </div>
+
+        <div class="checkout-steps">
+
+            <div class="checkout-step completed">
+                <i class="bi bi-check-circle-fill"></i>
+                Sepetim
+            </div>
+
+            <div class="checkout-step-line"></div>
+
+            <div class="checkout-step active">
+                <i class="bi bi-2-circle-fill"></i>
+                Teslimat ve Ödeme
+            </div>
+
+            <div class="checkout-step-line"></div>
+
+            <div class="checkout-step">
+                <i class="bi bi-3-circle"></i>
+                Sipariş Onayı
+            </div>
+
+        </div>
+
+        <form asp-area=""
+              asp-controller="Checkout"
+              asp-action="Index"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="checkout-panel">
+
+                        <div class="checkout-panel-title">
+
+                            <i class="bi bi-geo-alt"></i>
+
+                            <div>
+                                <h5>Teslimat Bilgileri</h5>
+                                <p>
+                                    Siparişinizin teslim edileceği adres.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label asp-for="RecipientName"
+                                       class="form-label"></label>
+
+                                <input asp-for="RecipientName"
+                                       class="form-control"
+                                       autocomplete="name" />
+
+                                <span asp-validation-for="RecipientName"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label asp-for="PhoneNumber"
+                                       class="form-label"></label>
+
+                                <input asp-for="PhoneNumber"
+                                       class="form-control"
+                                       autocomplete="tel"
+                                       placeholder="05XX XXX XX XX" />
+
+                                <span asp-validation-for="PhoneNumber"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label asp-for="City"
+                                       class="form-label"></label>
+
+                                <input asp-for="City"
+                                       class="form-control"
+                                       placeholder="İstanbul" />
+
+                                <span asp-validation-for="City"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label asp-for="District"
+                                       class="form-label"></label>
+
+                                <input asp-for="District"
+                                       class="form-control"
+                                       placeholder="İlçe" />
+
+                                <span asp-validation-for="District"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label asp-for="ShippingAddress"
+                                       class="form-label"></label>
+
+                                <textarea asp-for="ShippingAddress"
+                                          class="form-control"
+                                          rows="3"
+                                          autocomplete="street-address"
+                                          placeholder="Mahalle, sokak, bina ve daire numarası"></textarea>
+
+                                <span asp-validation-for="ShippingAddress"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label asp-for="PostalCode"
+                                       class="form-label"></label>
+
+                                <input asp-for="PostalCode"
+                                       class="form-control"
+                                       autocomplete="postal-code" />
+
+                                <span asp-validation-for="PostalCode"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label asp-for="Notes"
+                                       class="form-label"></label>
+
+                                <textarea asp-for="Notes"
+                                          class="form-control"
+                                          rows="2"
+                                          placeholder="Varsa sipariş notunuz"></textarea>
+
+                                <span asp-validation-for="Notes"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-panel mt-4">
+
+                        <div class="checkout-panel-title">
+
+                            <i class="bi bi-credit-card"></i>
+
+                            <div>
+                                <h5>Ödeme Bilgileri</h5>
+                                <p>Kredi kartı ile test ödeme.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="demo-payment-card">
+
+                            <div class="d-flex justify-content-between">
+
+                                <span>VetCare</span>
+
+                                <i class="bi bi-credit-card-2-front"></i>
+
+                            </div>
+
+                            <div class="demo-card-number">
+                                4242 4242 4242 4242
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+
+                                <div>
+                                    <small>KART SAHİBİ</small>
+                                    <div>TEST CUSTOMER</div>
+                                </div>
+
+                                <div>
+                                    <small>SON KULLANMA</small>
+                                    <div>12/30</div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="demo-payment-notice">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <div>
+                                <strong>Test ödeme sistemi</strong>
+
+                                <p>
+                                    Bu işlem simülasyondur.
+                                    Gerçek kart bilgisi girilmez
+                                    ve hesabınızdan para çekilmez.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="form-check mt-3">
+
+                            <input type="checkbox"
+                                   name="acceptSimulation"
+                                   value="true"
+                                   id="acceptSimulation"
+                                   class="form-check-input"
+                                   required />
+
+                            <label for="acceptSimulation"
+                                   class="form-check-label">
+
+                                Test ödeme işlemini onaylıyorum.
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="cart-summary">
+
+                        <h5>Sipariş Özeti</h5>
+
+                        @foreach (var item in items)
+                        {
+                            <div class="checkout-summary-item">
+
+                                <div class="checkout-summary-image">
+
+                                    @if (!string.IsNullOrWhiteSpace(item.Product.ImageUrl))
+                                    {
+                                        <img src="@Url.Content(item.Product.ImageUrl)"
+                                             alt="@item.Product.Name" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-box-seam"></i>
+                                    }
+
+                                </div>
+
+                                <div class="flex-grow-1">
+
+                                    <strong>@item.Product.Name</strong>
+
+                                    <small class="d-block text-muted">
+                                        @item.Quantity adet
+                                    </small>
+
+                                </div>
+
+                                <strong>
+                                    @((item.Product.Price * item.Quantity).ToString("N2", culture)) TL
+                                </strong>
+
+                            </div>
+                        }
+
+                        <hr />
+
+                        <div class="summary-row">
+                            <span>Ara Toplam</span>
+                            <strong>
+                                @total.ToString("N2", culture) TL
+                            </strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Kargo</span>
+                            <strong class="text-success">
+                                Ücretsiz
+                            </strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="summary-total">
+
+                            <span>Toplam</span>
+
+                            <strong>
+                                @total.ToString("N2", culture) TL
+                            </strong>
+
+                        </div>
+
+                        @if (canCheckout)
+                        {
+                            <button type="submit"
+                                    class="vc-btn vc-btn-primary w-100 mt-4">
+
+                                <i class="bi bi-check-circle"></i>
+                                Siparişi Onayla
+
+                            </button>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning mt-3">
+                                Sepetinizde satışa uygun olmayan
+                                veya stok miktarı yetersiz ürün bulunuyor.
+                            </div>
+
+                            <button type="button"
+                                    class="vc-btn vc-btn-primary w-100"
+                                    disabled>
+                                Siparişi Onayla
+                            </button>
+                        }
+
+                        <a asp-area=""
+                           asp-controller="Cart"
+                           asp-action="Index"
+                           class="vc-btn vc-btn-outline w-100 mt-3">
+
+                            <i class="bi bi-arrow-left"></i>
+                            Sepete Dön
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

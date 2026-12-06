@@ -1,0 +1,306 @@
+﻿@model VetCare.Entities.Concrete.Order
+@using VetCare.Entities.Enums
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Sipariş Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    string StatusText(OrderStatus status) => status switch
+    {
+        OrderStatus.Pending => "Onay Bekliyor",
+        OrderStatus.Confirmed => "Onaylandı",
+        OrderStatus.Preparing => "Hazırlanıyor",
+        OrderStatus.Shipped => "Kargoya Verildi",
+        OrderStatus.Delivered => "Teslim Edildi",
+        OrderStatus.Cancelled => "İptal Edildi",
+        _ => "Bilinmiyor"
+    };
+
+    string PaymentText(PaymentStatus? status) => status switch
+    {
+        PaymentStatus.Pending => "Ödeme Bekleniyor",
+        PaymentStatus.Paid => "Ödeme Başarılı",
+        PaymentStatus.Failed => "Ödeme Başarısız",
+        PaymentStatus.Refunded => "İade Edildi",
+        _ => "Ödeme Bilgisi Yok"
+    };
+
+    var steps = new[]
+    {
+        (OrderStatus.Confirmed, "Onaylandı", "bi-check-circle"),
+        (OrderStatus.Preparing, "Hazırlanıyor", "bi-box-seam"),
+        (OrderStatus.Shipped, "Kargoda", "bi-truck"),
+        (OrderStatus.Delivered, "Teslim Edildi", "bi-house-check")
+    };
+}
+
+<section class="orders-section">
+
+    <div class="container">
+
+        <a asp-controller="Orders"
+           asp-action="Index"
+           class="vc-btn vc-btn-outline mb-4">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Siparişlerime Dön
+
+        </a>
+
+        <div class="section-heading">
+
+            <span class="eyebrow">SİPARİŞ TAKİBİ</span>
+
+            <h2>Sipariş Detayı</h2>
+
+            <p class="order-number">
+                @Model.OrderNumber
+            </p>
+
+        </div>
+
+        <div class="checkout-panel mb-4">
+
+            <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+                <div>
+
+                    <small class="text-muted">
+                        Sipariş Tarihi
+                    </small>
+
+                    <h6 class="mt-1">
+
+                        @Model.OrderDate.AddHours(3).ToString("dd MMMM yyyy HH:mm", culture)
+
+                    </h6>
+
+                </div>
+
+                <span class="order-status status-@Model.Status.ToString().ToLowerInvariant()">
+
+                    @StatusText(Model.Status)
+
+                </span>
+
+            </div>
+
+            @if (Model.Status == OrderStatus.Cancelled)
+            {
+                <div class="alert alert-danger mb-0">
+                    Bu sipariş iptal edilmiştir.
+                </div>
+            }
+            else
+            {
+                <div class="order-tracking">
+
+                    @foreach (var step in steps)
+                    {
+                        var completed =
+                            (int)Model.Status >= (int)step.Item1;
+
+                        <div class="tracking-step @(completed ? "completed" : "")">
+
+                            <div class="tracking-icon">
+
+                                <i class="bi @step.Item3"></i>
+
+                            </div>
+
+                            <span>@step.Item2</span>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="checkout-panel">
+
+                    <div class="checkout-panel-title">
+
+                        <i class="bi bi-box-seam"></i>
+
+                        <div>
+                            <h5>Sipariş Ürünleri</h5>
+                            <p>Satın aldığınız ürünler.</p>
+                        </div>
+
+                    </div>
+
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <div class="order-detail-product">
+
+                            <div class="order-detail-image">
+
+                                @if (!string.IsNullOrWhiteSpace(item.Product?.ImageUrl))
+                                {
+                                    <img src="@Url.Content(item.Product.ImageUrl)"
+                                         alt="@item.ProductName" />
+                                }
+                                else
+                                {
+                                    <i class="bi bi-box-seam"></i>
+                                }
+
+                            </div>
+
+                            <div class="flex-grow-1">
+
+                                <h6>@item.ProductName</h6>
+
+                                <small class="text-muted">
+
+                                    @item.Quantity adet ×
+                                    @item.UnitPrice.ToString("N2", culture) TL
+
+                                </small>
+
+                            </div>
+
+                            <strong>
+
+                                @item.TotalPrice.ToString("N2", culture) TL
+
+                            </strong>
+
+                        </div>
+                    }
+
+                </div>
+
+                <div class="checkout-panel mt-4">
+
+                    <div class="checkout-panel-title">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        <div>
+
+                            <h5>Teslimat Bilgileri</h5>
+
+                            <p>Siparişin teslimat adresi.</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="order-address">
+
+                        <strong>@Model.RecipientName</strong>
+
+                        <p>@Model.PhoneNumber</p>
+
+                        <p>@Model.ShippingAddress</p>
+
+                        <p>
+                            @Model.PostalCode
+                            @Model.District / @Model.City
+                        </p>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                        {
+                            <hr />
+
+                            <strong>Sipariş Notu</strong>
+
+                            <p>@Model.Notes</p>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="cart-summary">
+
+                    <h5>Ödeme Özeti</h5>
+
+                    <div class="summary-row">
+
+                        <span>Ara Toplam</span>
+
+                        <strong>
+
+                            @Model.TotalAmount.ToString("N2", culture) TL
+
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Kargo</span>
+
+                        <strong class="text-success">
+                            Ücretsiz
+                        </strong>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="summary-total">
+
+                        <span>Toplam</span>
+
+                        <strong>
+
+                            @Model.TotalAmount.ToString("N2", culture) TL
+
+                        </strong>
+
+                    </div>
+
+                    <div class="order-payment-info">
+
+                        <i class="bi bi-credit-card"></i>
+
+                        <div>
+
+                            <strong>Test Ödeme</strong>
+
+                            <small class="d-block">
+
+                                @PaymentText(Model.Payment?.Status)
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <a asp-controller="Shop"
+                       asp-action="Index"
+                       class="vc-btn vc-btn-primary w-100 mt-4">
+
+                        Alışverişe Devam Et
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

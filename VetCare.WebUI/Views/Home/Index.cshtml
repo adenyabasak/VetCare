@@ -1,0 +1,565 @@
+﻿@model VetCare.WebUI.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="home-hero">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="home-hero-content">
+
+                    <span class="home-label">
+
+                        <i class="bi bi-heart"></i>
+
+                        SEVGİYLE VE GÜVENLE
+
+                    </span>
+
+                    <h1>
+                        Onların mutluluğu,
+                        <span>bizim önceliğimiz.</span>
+                    </h1>
+
+                    <p>
+                        Patili dostlarınızın sağlığı, bakımı ve mutluluğu
+                        için profesyonel veteriner hekimlik hizmetleri
+                        ve özenle seçilmiş ürünler bir arada.
+                    </p>
+
+                    <div class="home-hero-buttons">
+
+                        <a asp-area=""
+                           asp-controller="Shop"
+                           asp-action="Index"
+                           class="vc-btn vc-btn-primary">
+
+                            Pet Shop'u Keşfet
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                        <a href="#hospital-services"
+                           class="vc-btn vc-btn-outline">
+
+                            Hizmetlerimiz
+
+                        </a>
+
+                    </div>
+
+                    <div class="home-hero-note">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        <span>
+                            Her patiye özen, her dostumuza sevgi.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="home-hero-visual">
+
+                    <img src="~/images/home/hero.jpg"
+                         asp-append-version="true"
+                         alt="Sevimli kedi ve köpek"
+                         class="home-hero-image"
+                         fetchpriority="high" />
+
+                    <div class="home-image-badge">
+
+                        <div class="home-badge-icon">
+
+                            <i class="bi bi-heart-pulse"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Sevgiyle bakım</strong>
+
+                            <small>Çünkü onlar ailemiz.</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="home-trust-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="home-trust-item">
+
+                    <div class="home-trust-icon">
+
+                        <i class="bi bi-heart-pulse"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Veteriner Hekimler</h6>
+
+                        <p>Profesyonel sağlık hizmetleri</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="home-trust-item">
+
+                    <div class="home-trust-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Özenli Bakım</h6>
+
+                        <p>Her dostumuza özel yaklaşım</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="home-trust-item">
+
+                    <div class="home-trust-icon">
+
+                        <i class="bi bi-bag-heart"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Seçkin Ürünler</h6>
+
+                        <p>İhtiyaçlarına uygun seçenekler</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="home-section" id="hospital-services">
+
+    <div class="container">
+
+        <div class="home-section-heading text-center">
+
+            <span class="eyebrow">
+                VETCARE HOSPITAL
+            </span>
+
+            <h2>Her patiye özel bakım.</h2>
+
+            <p>
+                Dostlarımızın yaşam kalitesini destekleyen
+                veteriner hekimlik hizmetleri.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="home-service-card">
+
+                    <div class="home-service-image">
+
+                        <img src="~/images/home/examination.jpg"
+                             asp-append-version="true"
+                             alt="Veteriner hekim tarafından genel muayene"
+                             loading="lazy" />
+
+                    </div>
+
+                    <div class="home-service-content">
+
+                        <div class="home-service-icon">
+
+                            <i class="bi bi-heart-pulse"></i>
+
+                        </div>
+
+                        <h4>Genel Muayene</h4>
+
+                        <p>
+                            Düzenli sağlık kontrolleri ve
+                            dostunuzun ihtiyaçlarına uygun
+                            veteriner hekim değerlendirmesi.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="home-service-card">
+
+                    <div class="home-service-image">
+
+                        <img src="~/images/home/vaccination.jpg"
+                             asp-append-version="true"
+                             alt="Kedilerde koruyucu sağlık hizmetleri"
+                             loading="lazy" />
+
+                    </div>
+
+                    <div class="home-service-content">
+
+                        <div class="home-service-icon">
+
+                            <i class="bi bi-shield-plus"></i>
+
+                        </div>
+
+                        <h4>Aşı ve Koruyucu Sağlık</h4>
+
+                        <p>
+                            Aşılama, parazit kontrolü ve
+                            hastalıklardan korunmaya yönelik
+                            sağlık uygulamaları.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="home-service-card">
+
+                    <div class="home-service-image">
+
+                        <img src="~/images/home/treatment.jpg"
+                             asp-append-version="true"
+                             alt="Veteriner hekim tarafından tedavi ve bakım"
+                             loading="lazy" />
+
+                    </div>
+
+                    <div class="home-service-content">
+
+                        <div class="home-service-icon">
+
+                            <i class="bi bi-clipboard2-pulse"></i>
+
+                        </div>
+
+                        <h4>Tedavi ve Bakım</h4>
+
+                        <p>
+                            Veteriner hekim değerlendirmesiyle
+                            planlanan tedavi ve bakım süreçleri.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@if (Model.Categories.Any())
+{
+    <section class="home-category-section">
+
+        <div class="container">
+
+            <div class="home-section-heading text-center">
+
+                <span class="eyebrow">
+                    VETCARE PET SHOP
+                </span>
+
+                <h2>İhtiyacınız olan her şey.</h2>
+
+                <p>
+                    Patili dostunuz için alışverişe
+                    kategorilerimizi keşfederek başlayın.
+                </p>
+
+            </div>
+
+            <div class="row g-3 justify-content-center">
+
+                @foreach (var category in Model.Categories)
+                {
+                    <div class="col-6 col-md-4 col-lg-2">
+
+                        <a asp-area=""
+                           asp-controller="Shop"
+                           asp-action="Index"
+                           asp-route-categoryId="@category.Id"
+                           class="home-category-card">
+
+                            <div class="home-category-icon">
+
+                                <i class="bi bi-bag-heart"></i>
+
+                            </div>
+
+                            <h6>@category.Name</h6>
+
+                            <span>
+                                Keşfet
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </a>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+}
+
+<section class="home-section home-products-section">
+
+    <div class="container">
+
+        <div class="d-flex flex-wrap
+            justify-content-between
+            align-items-center gap-3 mb-4">
+
+            <div class="home-section-heading mb-0">
+
+                <span class="eyebrow">
+                    ÖZENLE SEÇİLDİ
+                </span>
+
+                <h2>Minik dostların favorileri.</h2>
+
+                <p>
+                    Dostunuzun günlük ihtiyaçları için
+                    öne çıkan ürünlerimiz.
+                </p>
+
+            </div>
+
+            <a asp-area=""
+               asp-controller="Shop"
+               asp-action="Index"
+               class="vc-btn vc-btn-outline">
+
+                Tüm Ürünleri Gör
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        @if (Model.FeaturedProducts.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var product in Model.FeaturedProducts)
+                {
+                    <div class="col-sm-6 col-lg-3">
+
+                        <partial name="~/Views/Shop/_ProductCard.cshtml"
+                                 model="product" />
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="home-products-empty">
+
+                <i class="bi bi-bag-heart"></i>
+
+                <h4>Patili dostunuz için alışveriş zamanı.</h4>
+
+                <p>
+                    Pet Shop mağazamızdaki ürünleri keşfedin.
+                </p>
+
+                <a asp-area=""
+                   asp-controller="Shop"
+                   asp-action="Index"
+                   class="vc-btn vc-btn-primary">
+
+                    Pet Shop'a Git
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<section class="home-about-section">
+
+    <div class="container">
+
+        <div class="home-about-panel">
+
+            <div class="row g-0 align-items-center">
+
+                <div class="col-lg-6">
+
+                    <div class="home-about-image">
+
+                        <img src="~/images/home/about.jpg"
+                             asp-append-version="true"
+                             alt="Sevgiyle bakılan patili dostlarımız"
+                             loading="lazy" />
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="home-about-content">
+
+                        <span class="home-about-label">
+                            VETCARE HAKKINDA
+                        </span>
+
+                        <h2>
+                            Çünkü onlar
+                            <span>ailemizin bir parçası.</span>
+                        </h2>
+
+                        <p>
+                            VetCare olarak hayvan sağlığını,
+                            özenli bakımı ve günlük ihtiyaçları
+                            tek bir çatı altında buluşturuyoruz.
+                        </p>
+
+                        <p>
+                            Veteriner hekimlik hizmetlerinden
+                            Pet Shop ürünlerine kadar her adımda
+                            patili dostlarımızın iyiliğini önemsiyoruz.
+                        </p>
+
+                        <a href="#hospital-services"
+                           class="home-about-link">
+
+                            Hizmetlerimizi Keşfet
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="home-cta-section">
+
+    <div class="container">
+
+        <div class="home-cta">
+
+            <div class="home-cta-icon">
+
+                <i class="bi bi-heart"></i>
+
+            </div>
+
+            <div class="home-cta-content">
+
+                <h3>Onları mutlu etmek için küçük bir adım.</h3>
+
+                <p>
+                    Patili dostunuzun ihtiyaçlarını
+                    VetCare Pet Shop'ta keşfedin.
+                </p>
+
+            </div>
+
+            <a asp-area=""
+               asp-controller="Shop"
+               asp-action="Index"
+               class="vc-btn vc-btn-primary">
+
+                Alışverişe Başla
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

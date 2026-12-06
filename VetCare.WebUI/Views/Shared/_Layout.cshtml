@@ -1,0 +1,368 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] | VetCare</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/shop.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+</head>
+
+<body class="vetcare-body">
+
+    <div class="announcement-bar">
+        Minik dostlarınızın sağlığı ve mutluluğu için buradayız.
+    </div>
+
+    <header class="vc-header">
+
+        <nav class="navbar navbar-expand-lg">
+
+            <div class="container">
+
+                <a class="vc-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <div class="brand-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="brand-name">
+                            VetCare<span>.</span>
+                        </div>
+
+                        <div class="brand-subtitle">
+                            HOSPITAL & PET SHOP
+                        </div>
+
+                    </div>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Menüyü aç">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                Ana Sayfa
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Shop"
+                               asp-action="Index">
+
+                                Pet Shop
+
+                            </a>
+
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true &&
+                             User.IsInRole("Customer"))
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Orders"
+                                   asp-action="Index">
+
+                                    Siparişlerim
+
+                                </a>
+
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                   asp-area="Admin"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index">
+
+                                    Yönetim Paneli
+
+                                </a>
+
+                            </li>
+                        }
+
+                    </ul>
+
+                    <div class="nav-actions">
+
+                        <a class="nav-icon"
+                           asp-area=""
+                           asp-controller="Shop"
+                           asp-action="Index"
+                           title="Ürün ara"
+                           aria-label="Ürün ara">
+
+                            <i class="bi bi-search"></i>
+
+                        </a>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            if (User.IsInRole("Customer"))
+                            {
+                                <a class="nav-icon"
+                                   asp-area=""
+                                   asp-controller="Orders"
+                                   asp-action="Index"
+                                   title="Siparişlerim"
+                                   aria-label="Siparişlerim">
+
+                                    <i class="bi bi-box-seam"></i>
+
+                                </a>
+
+                                <a class="nav-icon"
+                                   asp-area=""
+                                   asp-controller="Cart"
+                                   asp-action="Index"
+                                   title="Sepetim"
+                                   aria-label="Sepetim">
+
+                                    <i class="bi bi-bag"></i>
+
+                                </a>
+                            }
+
+                            <span class="account-name">
+
+                                <i class="bi bi-person-circle"></i>
+
+                                @User.Identity.Name
+
+                            </span>
+
+                            <form asp-area=""
+                                  asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="m-0">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="nav-icon border-0 bg-transparent"
+                                        title="Çıkış yap"
+                                        aria-label="Çıkış yap">
+
+                                    <i class="bi bi-box-arrow-right"></i>
+
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-area=""
+                               asp-controller="Account"
+                               asp-action="Login"
+                               class="nav-icon"
+                               title="Giriş yap"
+                               aria-label="Giriş yap">
+
+                                <i class="bi bi-person"></i>
+
+                            </a>
+
+                            <a asp-area=""
+                               asp-controller="Account"
+                               asp-action="Register"
+                               class="vc-btn vc-btn-outline">
+
+                                Üye Ol
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="vc-main">
+
+        @RenderBody()
+
+    </main>
+
+    <footer class="vc-footer">
+
+        <div class="container">
+
+            <div class="row g-5">
+
+                <div class="col-lg-5">
+
+                    <h2 class="footer-brand">VetCare.</h2>
+
+                    <p>
+                        Patili dostlarımızın sağlığı, bakımı
+                        ve mutluluğu için yanınızdayız.
+                    </p>
+
+                    <span class="footer-tag">
+                        Hospital & Pet Shop
+                    </span>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <h6>Keşfet</h6>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        Ana Sayfa
+
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Shop"
+                       asp-action="Index">
+
+                        Pet Shop
+
+                    </a>
+
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <h6>Hesabım</h6>
+
+                    @if (User.Identity?.IsAuthenticated == true &&
+                         User.IsInRole("Customer"))
+                    {
+                        <a asp-area=""
+                           asp-controller="Cart"
+                           asp-action="Index">
+
+                            Alışveriş Sepetim
+
+                        </a>
+
+                        <a asp-area=""
+                           asp-controller="Orders"
+                           asp-action="Index">
+
+                            Siparişlerim
+
+                        </a>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Login">
+
+                            Giriş Yap
+
+                        </a>
+
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Register">
+
+                            Üye Ol
+
+                        </a>
+                    }
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+
+                        Gizlilik Politikası
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                © @DateTime.Now.Year VetCare.
+                Tüm hakları saklıdır.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

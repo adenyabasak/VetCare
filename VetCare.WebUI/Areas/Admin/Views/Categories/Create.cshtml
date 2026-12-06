@@ -1,0 +1,105 @@
+﻿@model VetCare.Entities.Concrete.Category
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Yeni Kategori";
+}
+
+<div class="mb-4">
+
+    <h1 class="page-title">Yeni Kategori</h1>
+
+    <p class="text-muted">
+        Mağazanıza yeni bir ürün kategorisi ekleyin.
+    </p>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="admin-card">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-tags me-2 text-success"></i>
+                Kategori Bilgileri
+            </h5>
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Name" class="form-label fw-semibold">
+                        Kategori Adı *
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Örn: Kedi Mamaları"
+                           required />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Description"
+                           class="form-label fw-semibold">
+                        Açıklama
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Kategori açıklaması"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="form-check form-switch mb-4">
+
+                    <input asp-for="IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="IsActive"
+                           class="form-check-label">
+                        Kategori aktif
+                    </label>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>
+                        Kaydet
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Vazgeç
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

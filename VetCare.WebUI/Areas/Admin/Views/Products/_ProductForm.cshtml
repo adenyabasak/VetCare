@@ -1,0 +1,240 @@
+﻿@model VetCare.WebUI.ViewModels.ProductViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger mb-3"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+
+        <div class="admin-card mb-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-box-seam me-2"></i>
+                Ürün Bilgileri
+            </h5>
+
+            <div class="mb-3">
+                <label asp-for="Name"
+                       class="form-label fw-semibold"></label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Ürün adını giriniz" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoryId"
+                           class="form-label fw-semibold"></label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="Model.Categories"
+                            class="form-select">
+
+                        <option value="">Kategori Seçiniz</option>
+
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Brand"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="Brand"
+                           class="form-control"
+                           placeholder="Örn: Royal Canin" />
+
+                    <span asp-validation-for="Brand"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SKU"
+                       class="form-label fw-semibold"></label>
+
+                <input asp-for="SKU"
+                       class="form-control"
+                       placeholder="Örn: VC-001" />
+
+                <span asp-validation-for="SKU"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description"
+                       class="form-label fw-semibold"></label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Ürün açıklaması"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
+
+        </div>
+
+        <div class="admin-card mb-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-currency-exchange me-2"></i>
+                Fiyat ve Stok
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label asp-for="Price"
+                           class="form-label fw-semibold"></label>
+
+                    <div class="input-group">
+                        <input asp-for="Price"
+                               type="text"
+                               inputmode="decimal"
+                               class="form-control" />
+
+                        <span class="input-group-text">₺</span>
+                    </div>
+
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label asp-for="StockQuantity"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="StockQuantity"
+                           type="number"
+                           min="0"
+                           class="form-control" />
+
+                    <span asp-validation-for="StockQuantity"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label asp-for="CriticalStockLevel"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="CriticalStockLevel"
+                           type="number"
+                           min="0"
+                           class="form-control" />
+
+                    <span asp-validation-for="CriticalStockLevel"
+                          class="text-danger"></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="admin-card mb-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-image me-2"></i>
+                Ürün Görseli
+            </h5>
+
+            <div class="text-center mb-3">
+
+                <img id="imagePreview"
+                     src="@Model.ImageUrl"
+                     alt="Ürün görseli"
+                     class="img-fluid rounded border"
+                     style="max-height:220px;object-fit:contain;display:@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "none" : "inline-block");" />
+
+            </div>
+
+            <input asp-for="ImageFile"
+                   type="file"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   class="form-control"
+                   onchange="previewProductImage(this)" />
+
+            <small class="text-muted d-block mt-2">
+                JPG, PNG veya WEBP. Maksimum 5 MB.
+            </small>
+
+            <span asp-validation-for="ImageFile"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="admin-card mb-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-gear me-2"></i>
+                Yayın Ayarları
+            </h5>
+
+            <div class="form-check form-switch mb-3">
+
+                <input asp-for="IsActive"
+                       class="form-check-input" />
+
+                <label asp-for="IsActive"
+                       class="form-check-label">
+                    Ürün aktif
+                </label>
+
+            </div>
+
+            <div class="form-check form-switch">
+
+                <input asp-for="IsFeatured"
+                       class="form-check-input" />
+
+                <label asp-for="IsFeatured"
+                       class="form-check-label">
+                    Öne çıkan ürün
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function previewProductImage(input) {
+        const preview = document.getElementById("imagePreview");
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = "inline-block";
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>

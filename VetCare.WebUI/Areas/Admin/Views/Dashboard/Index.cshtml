@@ -1,0 +1,197 @@
+﻿@model DashboardViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+    var cards = new[]
+    {
+        new { Title = "Toplam Hasta", Value = Model.TotalPets,
+              Icon = "bi-heart-pulse", Color = "primary" },
+
+        new { Title = "Hasta Sahipleri", Value = Model.TotalPetOwners,
+              Icon = "bi-people", Color = "success" },
+
+        new { Title = "Veteriner Hekimler", Value = Model.TotalVeterinarians,
+              Icon = "bi-person-badge", Color = "info" },
+
+        new { Title = "Randevular", Value = Model.TotalAppointments,
+              Icon = "bi-calendar-check", Color = "warning" },
+
+        new { Title = "Toplam Ürün", Value = Model.TotalProducts,
+              Icon = "bi-box-seam", Color = "primary" },
+
+        new { Title = "Kategoriler", Value = Model.TotalCategories,
+              Icon = "bi-tags", Color = "info" },
+
+        new { Title = "Siparişler", Value = Model.TotalOrders,
+              Icon = "bi-cart-check", Color = "success" },
+
+        new { Title = "Müşteriler", Value = Model.TotalCustomers,
+              Icon = "bi-person-check", Color = "secondary" },
+
+        new { Title = "Kritik Stok", Value = Model.LowStockProducts,
+              Icon = "bi-exclamation-triangle", Color = "danger" }
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center
+    flex-wrap gap-3 mb-4">
+
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="text-muted mb-0">
+            VetCare yönetim paneline hoş geldiniz.
+        </p>
+    </div>
+
+    <div class="admin-card py-2 px-3">
+        <i class="bi bi-calendar3 me-2"></i>
+        @DateTime.Now.ToString("dd.MM.yyyy")
+    </div>
+
+</div>
+
+<div class="admin-card mb-4 text-white"
+     style="background: linear-gradient(120deg, #142d35, #0d9488);">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-9">
+            <h3 class="fw-bold mb-2">
+                VetCare Hospital & Pet Shop
+            </h3>
+
+            <p class="mb-0 opacity-75">
+                Hastalarınızı, randevularınızı, ürünlerinizi ve
+                siparişlerinizi tek bir platform üzerinden yönetin.
+            </p>
+        </div>
+
+        <div class="col-md-3 text-center d-none d-md-block">
+            <i class="bi bi-heart-pulse-fill"
+               style="font-size: 64px;"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<h5 class="fw-bold mb-3">Genel İstatistikler</h5>
+
+<div class="row g-4 mb-4">
+
+    @foreach (var card in cards)
+    {
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between
+                    align-items-center gap-3">
+
+                    <div>
+                        <h6>@card.Title</h6>
+                        <h2>@card.Value</h2>
+                    </div>
+
+                    <div class="stat-icon bg-@card.Color
+                        bg-opacity-10 text-@card.Color">
+
+                        <i class="bi @card.Icon"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-6">
+
+        <div class="admin-card h-100">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-heart-pulse text-success me-2"></i>
+                Hastane Yönetimi
+            </h5>
+
+            <p class="text-muted">
+                Hasta kayıtları, hasta sahipleri, veteriner
+                hekimler ve randevu işlemleri.
+            </p>
+
+            <div class="list-group list-group-flush">
+
+                <div class="list-group-item d-flex
+                    justify-content-between px-0">
+                    Kayıtlı Hastalar
+                    <strong>@Model.TotalPets</strong>
+                </div>
+
+                <div class="list-group-item d-flex
+                    justify-content-between px-0">
+                    Veteriner Hekimler
+                    <strong>@Model.TotalVeterinarians</strong>
+                </div>
+
+                <div class="list-group-item d-flex
+                    justify-content-between px-0">
+                    Toplam Randevu
+                    <strong>@Model.TotalAppointments</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="admin-card h-100">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-shop text-success me-2"></i>
+                Mağaza Yönetimi
+            </h5>
+
+            <p class="text-muted">
+                Ürün, kategori, stok ve sipariş işlemlerinin
+                genel durumu.
+            </p>
+
+            <div class="list-group list-group-flush">
+
+                <div class="list-group-item d-flex
+                    justify-content-between px-0">
+                    Toplam Ürün
+                    <strong>@Model.TotalProducts</strong>
+                </div>
+
+                <div class="list-group-item d-flex
+                    justify-content-between px-0">
+                    Toplam Sipariş
+                    <strong>@Model.TotalOrders</strong>
+                </div>
+
+                <div class="list-group-item d-flex
+                    justify-content-between px-0">
+                    Kritik Stoktaki Ürünler
+                    <strong class="text-danger">
+                        @Model.LowStockProducts
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,98 @@
+﻿@model VetCare.Entities.Concrete.Product
+@using System.Globalization
+
+@{
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<article class="product-card">
+
+    <a asp-area=""
+       asp-controller="Shop"
+       asp-action="Details"
+       asp-route-id="@Model.Id"
+       class="product-image">
+
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Url.Content(Model.ImageUrl)"
+                 alt="@Model.Name"
+                 loading="lazy" />
+        }
+        else
+        {
+            <div class="product-placeholder">
+                <i class="bi bi-box-seam"></i>
+            </div>
+        }
+
+        @if (Model.IsFeatured)
+        {
+            <span class="product-featured">
+                Öne Çıkan
+            </span>
+        }
+
+        @if (Model.StockQuantity <= 0)
+        {
+            <span class="product-soldout">
+                Tükendi
+            </span>
+        }
+
+    </a>
+
+    <div class="product-content">
+
+        <span class="product-category">
+            @Model.Category.Name
+        </span>
+
+        <a asp-area=""
+           asp-controller="Shop"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="product-name">
+            @Model.Name
+        </a>
+
+        <div class="product-brand">
+            @Model.Brand
+        </div>
+
+        <div class="product-stock">
+
+            @if (Model.StockQuantity > 0)
+            {
+                <span class="in-stock">
+                    <i class="bi bi-check-circle"></i>
+                    Stokta var
+                </span>
+            }
+            else
+            {
+                <span class="out-stock">
+                    Stokta yok
+                </span>
+            }
+
+        </div>
+
+        <div class="product-price">
+            @Model.Price.ToString("N2", culture) TL
+        </div>
+
+        <a asp-area=""
+           asp-controller="Shop"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="vc-btn vc-btn-outline w-100">
+
+            Ürünü İncele
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</article>

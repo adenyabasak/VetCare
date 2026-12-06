@@ -1,0 +1,305 @@
+﻿@model List<VetCare.Entities.Concrete.Order>
+
+@using VetCare.Entities.Enums
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Sipariş Yönetimi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    var selectedStatus = ViewBag.Status?.ToString();
+
+    var totalAmount = Model
+        .Where(x => x.Payment?.Status == PaymentStatus.Paid)
+        .Sum(x => x.TotalAmount);
+
+    var processingCount = Model.Count(x =>
+        x.Status == OrderStatus.Confirmed ||
+        x.Status == OrderStatus.Preparing);
+
+    string StatusText(OrderStatus status) => status switch
+    {
+        OrderStatus.Pending => "Bekliyor",
+        OrderStatus.Confirmed => "Onaylandı",
+        OrderStatus.Preparing => "Hazırlanıyor",
+        OrderStatus.Shipped => "Kargoya Verildi",
+        OrderStatus.Delivered => "Teslim Edildi",
+        OrderStatus.Cancelled => "İptal Edildi",
+        _ => "Bilinmiyor"
+    };
+
+    string StatusClass(OrderStatus status) => status switch
+    {
+        OrderStatus.Pending => "bg-warning text-dark",
+        OrderStatus.Confirmed => "bg-primary",
+        OrderStatus.Preparing => "bg-info text-dark",
+        OrderStatus.Shipped => "bg-secondary",
+        OrderStatus.Delivered => "bg-success",
+        OrderStatus.Cancelled => "bg-danger",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-1">Sipariş Yönetimi</h2>
+
+        <p class="text-muted mb-0">
+            Müşteri siparişlerini görüntüleyin ve yönetin.
+        </p>
+    </div>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="text-muted mb-2">
+                    Listelenen Siparişler
+                </div>
+                <h2 class="fw-bold mb-0">@Model.Count</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="text-muted mb-2">
+                    İşlemdeki Siparişler
+                </div>
+                <h2 class="fw-bold text-primary mb-0">
+                    @processingCount
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="text-muted mb-2">
+                    Toplam Simülasyon Ödemesi
+                </div>
+                <h2 class="fw-bold text-success mb-0">
+                    @totalAmount.ToString("C2", culture)
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <form asp-area="Admin"
+              asp-controller="Orders"
+              asp-action="Index"
+              method="get">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Sipariş Ara
+                    </label>
+
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.Search"
+                           class="form-control"
+                           placeholder="Sipariş numarası veya müşteri adı" />
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label class="form-label">
+                        Sipariş Durumu
+                    </label>
+
+                    <select name="status" class="form-select">
+
+                        <option value="">Tümü</option>
+
+                        @foreach (var status in Enum.GetValues<OrderStatus>())
+                        {
+                            <option value="@status"
+                                    selected="@(selectedStatus == status.ToString() || selectedStatus == ((int)status).ToString())">
+
+                                @StatusText(status)
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary flex-fill">
+
+                        Filtrele
+
+                    </button>
+
+                    <a asp-area="Admin"
+                       asp-controller="Orders"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        Temizle
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-4">Sipariş Listesi</h5>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-light text-center mb-0">
+                Görüntülenecek sipariş bulunamadı.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Sipariş No</th>
+                            <th>Müşteri</th>
+                            <th>Tarih</th>
+                            <th>Adet</th>
+                            <th>Tutar</th>
+                            <th>Durum</th>
+                            <th>Ödeme</th>
+                            <th>İşlemler</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <strong class="small">
+                                        @order.OrderNumber
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <div class="fw-semibold">
+                                        @order.RecipientName
+                                    </div>
+
+                                    <small class="text-muted">
+                                        @order.AppUser?.Email
+                                    </small>
+                                </td>
+
+                                <td>
+                                    @order.OrderDate.AddHours(3).ToString("dd.MM.yyyy")
+
+                                    <small class="d-block text-muted">
+                                        @order.OrderDate.AddHours(3).ToString("HH:mm")
+                                    </small>
+                                </td>
+
+                                <td>
+                                    @order.OrderItems.Sum(x => x.Quantity)
+                                </td>
+
+                                <td class="fw-bold">
+                                    @order.TotalAmount.ToString("C2", culture)
+                                </td>
+
+                                <td>
+                                    <span class="badge @StatusClass(order.Status)">
+                                        @StatusText(order.Status)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (order.Payment?.Status == PaymentStatus.Paid)
+                                    {
+                                        <span class="badge bg-success">
+                                            Test Ödemesi
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Tamamlanmadı
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a asp-area="Admin"
+                                       asp-controller="Orders"
+                                       asp-action="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-sm btn-outline-primary">
+
+                                        Detay
+
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

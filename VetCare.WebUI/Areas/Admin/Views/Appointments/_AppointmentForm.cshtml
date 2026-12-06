@@ -1,0 +1,217 @@
+﻿@model VetCare.WebUI.ViewModels.AppointmentViewModel
+@using VetCare.Entities.Enums
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger mb-3">
+</div>
+
+<input asp-for="Id" type="hidden" />
+
+<h5 class="fw-bold mb-3">
+    Hasta ve Veteriner Hekim Bilgileri
+</h5>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+
+        <label asp-for="PetId"
+               class="form-label fw-semibold">
+        </label>
+
+        <select asp-for="PetId"
+                asp-items="ViewBag.Pets"
+                class="form-select">
+
+            <option value="">Hasta seçiniz</option>
+
+        </select>
+
+        <span asp-validation-for="PetId"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="VeterinarianId"
+               class="form-label fw-semibold">
+        </label>
+
+        <select asp-for="VeterinarianId"
+                asp-items="ViewBag.Veterinarians"
+                class="form-select">
+
+            <option value="">
+                Veteriner hekim seçiniz
+            </option>
+
+        </select>
+
+        <span asp-validation-for="VeterinarianId"
+              class="text-danger">
+        </span>
+
+    </div>
+
+</div>
+
+<hr class="my-4" />
+
+<h5 class="fw-bold mb-3">
+    Randevu Bilgileri
+</h5>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+
+        <label asp-for="AppointmentDate"
+               class="form-label fw-semibold">
+        </label>
+
+        <input asp-for="AppointmentDate"
+               type="datetime-local"
+               asp-format="{0:yyyy-MM-ddTHH:mm}"
+               class="form-control" />
+
+        <span asp-validation-for="AppointmentDate"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="DurationMinutes"
+               class="form-label fw-semibold">
+        </label>
+
+        <select asp-for="DurationMinutes"
+                class="form-select">
+
+            <option value="15">15 Dakika</option>
+            <option value="30">30 Dakika</option>
+            <option value="45">45 Dakika</option>
+            <option value="60">60 Dakika</option>
+            <option value="90">90 Dakika</option>
+            <option value="120">120 Dakika</option>
+
+        </select>
+
+        <span asp-validation-for="DurationMinutes"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="col-12">
+
+        <label asp-for="Reason"
+               class="form-label fw-semibold">
+        </label>
+
+        <input asp-for="Reason"
+               class="form-control"
+               placeholder="Örn: Genel muayene, aşı, kontrol..." />
+
+        <span asp-validation-for="Reason"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="col-12">
+
+        <label asp-for="Notes"
+               class="form-label fw-semibold">
+        </label>
+
+        <textarea asp-for="Notes"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Randevuya ilişkin ek bilgiler...">
+        </textarea>
+
+        <span asp-validation-for="Notes"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="Status"
+               class="form-label fw-semibold">
+        </label>
+
+        <select asp-for="Status"
+                class="form-select">
+
+            <option value="@((int)AppointmentStatus.Pending)">
+                Bekliyor
+            </option>
+
+            <option value="@((int)AppointmentStatus.Confirmed)">
+                Onaylandı
+            </option>
+
+            <option value="@((int)AppointmentStatus.InProgress)">
+                Devam Ediyor
+            </option>
+
+            <option value="@((int)AppointmentStatus.Completed)">
+                Tamamlandı
+            </option>
+
+            <option value="@((int)AppointmentStatus.Cancelled)">
+                İptal Edildi
+            </option>
+
+            <option value="@((int)AppointmentStatus.NoShow)">
+                Gelmedi
+            </option>
+
+        </select>
+
+        <span asp-validation-for="Status"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="col-12">
+
+        <div class="form-check form-switch">
+
+            <input asp-for="IsActive"
+                   class="form-check-input" />
+
+            <label asp-for="IsActive"
+                   class="form-check-label">
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-4" />
+
+<div class="d-flex justify-content-end gap-2">
+
+    <a asp-area="Admin"
+       asp-controller="Appointments"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Vazgeç
+    </a>
+
+    <button type="submit"
+            class="btn btn-primary px-4">
+        Kaydet
+    </button>
+
+</div>

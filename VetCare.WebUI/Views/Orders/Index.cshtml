@@ -1,0 +1,164 @@
+﻿@model List<VetCare.Entities.Concrete.Order>
+@using VetCare.Entities.Enums
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Siparişlerim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    string StatusText(OrderStatus status) => status switch
+    {
+        OrderStatus.Pending => "Onay Bekliyor",
+        OrderStatus.Confirmed => "Onaylandı",
+        OrderStatus.Preparing => "Hazırlanıyor",
+        OrderStatus.Shipped => "Kargoya Verildi",
+        OrderStatus.Delivered => "Teslim Edildi",
+        OrderStatus.Cancelled => "İptal Edildi",
+        _ => "Bilinmiyor"
+    };
+}
+
+<section class="orders-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">VETCARE PET SHOP</span>
+
+            <h2>Siparişlerim</h2>
+
+            <p>
+                Geçmiş siparişlerinizi görüntüleyin
+                ve sipariş durumunuzu takip edin.
+            </p>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="shop-empty">
+
+                <i class="bi bi-box-seam"></i>
+
+                <h4>Henüz siparişiniz bulunmuyor</h4>
+
+                <p>
+                    Sevimli dostunuz için ihtiyaç duyduğunuz
+                    ürünleri keşfedin.
+                </p>
+
+                <a asp-controller="Shop"
+                   asp-action="Index"
+                   class="vc-btn vc-btn-primary">
+
+                    Alışverişe Başla
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="orders-list">
+
+                @foreach (var order in Model)
+                {
+                    <article class="customer-order-card">
+
+                        <div class="customer-order-header">
+
+                            <div>
+
+                                <small>Sipariş Numarası</small>
+
+                                <strong class="order-number">
+                                    @order.OrderNumber
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <small>Sipariş Tarihi</small>
+
+                                <strong>
+                                    @order.OrderDate.AddHours(3).ToString("dd MMMM yyyy", culture)
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <small>Toplam Tutar</small>
+
+                                <strong>
+                                    @order.TotalAmount.ToString("N2", culture) TL
+                                </strong>
+
+                            </div>
+
+                            <span class="order-status status-@order.Status.ToString().ToLowerInvariant()">
+
+                                @StatusText(order.Status)
+
+                            </span>
+
+                        </div>
+
+                        <div class="customer-order-body">
+
+                            <div class="order-package-icon">
+
+                                <i class="bi bi-box-seam"></i>
+
+                            </div>
+
+                            <div class="customer-order-products">
+
+                                <h6>
+                                    @order.OrderItems.Sum(x => x.Quantity) adet ürün
+                                </h6>
+
+                                @foreach (var item in order.OrderItems.Take(3))
+                                {
+                                    <p>
+                                        @item.ProductName × @item.Quantity
+                                    </p>
+                                }
+
+                                @if (order.OrderItems.Count > 3)
+                                {
+                                    <small class="text-muted">
+                                        + @(order.OrderItems.Count - 3) farklı ürün
+                                    </small>
+                                }
+
+                            </div>
+
+                            <a asp-controller="Orders"
+                               asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="vc-btn vc-btn-outline">
+
+                                Sipariş Detayı
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section>

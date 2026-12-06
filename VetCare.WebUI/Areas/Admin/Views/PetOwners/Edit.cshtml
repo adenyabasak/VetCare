@@ -1,0 +1,43 @@
+﻿@model VetCare.WebUI.ViewModels.PetOwnerViewModel
+
+@{
+    ViewData["Title"] = "Hasta Sahibi Düzenle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            Hasta Sahibi Düzenle
+        </h2>
+
+        <p class="text-muted">
+            Mevcut hasta sahibi bilgilerini güncelleyin.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-area="Admin"
+                  asp-controller="PetOwners"
+                  asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <partial name="_PetOwnerForm"
+                         model="Model" />
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

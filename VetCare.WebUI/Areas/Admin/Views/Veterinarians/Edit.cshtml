@@ -1,0 +1,39 @@
+﻿@model VetCare.WebUI.ViewModels.VeterinarianViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Hekim Düzenle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Veteriner Hekim Düzenle</h2>
+
+        <p class="text-muted">
+            Veteriner hekimin mevcut bilgilerini güncelleyin.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-area="Admin"
+                  asp-controller="Veterinarians"
+                  asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <partial name="_VeterinarianForm"
+                         model="Model" />
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

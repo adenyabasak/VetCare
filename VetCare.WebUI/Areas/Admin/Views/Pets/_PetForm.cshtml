@@ -1,0 +1,265 @@
+﻿@model VetCare.WebUI.ViewModels.PetViewModel
+@using VetCare.Entities.Enums
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger mb-3">
+</div>
+
+<input asp-for="Id" type="hidden" />
+
+<h5 class="fw-bold mb-3">Temel Bilgiler</h5>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label fw-semibold"></label>
+        <input asp-for="Name" class="form-control"
+               placeholder="Hasta adı giriniz" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="PetOwnerId" class="form-label fw-semibold"></label>
+
+        <select asp-for="PetOwnerId"
+                asp-items="ViewBag.PetOwners"
+                class="form-select">
+            <option value="">Hasta sahibi seçiniz</option>
+        </select>
+
+        <span asp-validation-for="PetOwnerId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="SpeciesId" class="form-label fw-semibold"></label>
+
+        <select asp-for="SpeciesId"
+                asp-items="ViewBag.Species"
+                class="form-select">
+            <option value="">Tür seçiniz</option>
+        </select>
+
+        <span asp-validation-for="SpeciesId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="BreedId" class="form-label fw-semibold"></label>
+
+        <select asp-for="BreedId"
+                asp-items="ViewBag.Breeds"
+                class="form-select">
+            <option value="">Irk seçiniz (isteğe bağlı)</option>
+        </select>
+
+        <span asp-validation-for="BreedId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Gender" class="form-label fw-semibold"></label>
+
+        <select asp-for="Gender"
+                asp-items="Html.GetEnumSelectList<Gender>()"
+                class="form-select">
+        </select>
+
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="BirthDate" class="form-label fw-semibold"></label>
+
+        <input asp-for="BirthDate"
+               type="date"
+               max="@DateTime.Today.ToString("yyyy-MM-dd")"
+               class="form-control" />
+
+        <span asp-validation-for="BirthDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Color" class="form-label fw-semibold"></label>
+        <input asp-for="Color" class="form-control"
+               placeholder="Renk giriniz" />
+        <span asp-validation-for="Color" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Weight" class="form-label fw-semibold"></label>
+
+        <input asp-for="Weight"
+               type="text"
+               inputmode="decimal"
+               class="form-control"
+               placeholder="Örn: 4.5" />
+
+        <span asp-validation-for="Weight" class="text-danger"></span>
+    </div>
+
+</div>
+
+<hr class="my-4" />
+
+<h5 class="fw-bold mb-3">Kimlik Bilgileri</h5>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <label asp-for="MicrochipNumber" class="form-label fw-semibold"></label>
+        <input asp-for="MicrochipNumber" class="form-control" />
+        <span asp-validation-for="MicrochipNumber" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="PassportNumber" class="form-label fw-semibold"></label>
+        <input asp-for="PassportNumber" class="form-control" />
+        <span asp-validation-for="PassportNumber" class="text-danger"></span>
+    </div>
+
+</div>
+
+<hr class="my-4" />
+
+<h5 class="fw-bold mb-3">Sağlık Bilgileri</h5>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <label asp-for="Allergies" class="form-label fw-semibold"></label>
+
+        <textarea asp-for="Allergies"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Bilinen alerjiler"></textarea>
+
+        <span asp-validation-for="Allergies" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ChronicDiseases" class="form-label fw-semibold"></label>
+
+        <textarea asp-for="ChronicDiseases"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Bilinen kronik hastalıklar"></textarea>
+
+        <span asp-validation-for="ChronicDiseases" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Notes" class="form-label fw-semibold"></label>
+
+        <textarea asp-for="Notes"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Ek hasta bilgileri"></textarea>
+
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <div class="form-check form-switch">
+            <input asp-for="IsNeutered" class="form-check-input" />
+            <label asp-for="IsNeutered" class="form-check-label"></label>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="form-check form-switch">
+            <input asp-for="IsDeceased" class="form-check-input" />
+            <label asp-for="IsDeceased" class="form-check-label"></label>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="form-check form-switch">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label"></label>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-4" />
+
+<div class="d-flex justify-content-end gap-2">
+
+    <a asp-area="Admin"
+       asp-controller="Pets"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Vazgeç
+    </a>
+
+    <button type="submit"
+            class="btn btn-primary px-4">
+        Kaydet
+    </button>
+
+</div>
+
+<script>
+
+    const speciesSelect = document.getElementById("SpeciesId");
+    const breedSelect = document.getElementById("BreedId");
+
+    const breedsUrl = '@Url.Action("GetBreeds", "Pets", new { area = "Admin" })';
+
+    let requestVersion = 0;
+
+    speciesSelect.addEventListener("change", async function () {
+
+        const speciesId = this.value;
+        const currentVersion = ++requestVersion;
+
+        breedSelect.innerHTML = "";
+
+        breedSelect.add(
+            new Option("Irk seçiniz (isteğe bağlı)", "")
+        );
+
+        if (!speciesId) {
+            breedSelect.disabled = false;
+            return;
+        }
+
+        breedSelect.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                breedsUrl + "?speciesId=" + encodeURIComponent(speciesId)
+            );
+
+            if (!response.ok) {
+                throw new Error("Irklar yüklenemedi.");
+            }
+
+            const breeds = await response.json();
+
+            if (currentVersion !== requestVersion) {
+                return;
+            }
+
+            breeds.forEach(function (breed) {
+                breedSelect.add(
+                    new Option(breed.name, breed.id)
+                );
+            });
+
+        } catch (error) {
+
+            if (currentVersion === requestVersion) {
+                alert("Irk bilgileri yüklenemedi.");
+            }
+
+        } finally {
+
+            if (currentVersion === requestVersion) {
+                breedSelect.disabled = false;
+            }
+
+        }
+
+    });
+
+</script>

@@ -1,0 +1,428 @@
+﻿@model List<VetCare.Entities.Concrete.AppUser>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Üye Yönetimi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    bool? selectedStatus = ViewBag.IsActive;
+}
+
+<div class="container-fluid py-3">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">Üye Yönetimi</h2>
+
+        <p class="text-muted">
+            VetCare müşterilerini görüntüleyin
+            ve üyelik durumlarını yönetin.
+        </p>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+                                Toplam Müşteri
+                            </small>
+
+                            <h2 class="fw-bold mt-2 mb-0">
+                                @ViewBag.TotalCustomers
+                            </h2>
+
+                        </div>
+
+                        <div class="rounded-3 bg-light p-3">
+
+                            <i class="bi bi-people fs-3 text-success"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+                                Aktif Müşteriler
+                            </small>
+
+                            <h2 class="fw-bold text-success mt-2 mb-0">
+                                @ViewBag.ActiveCustomers
+                            </h2>
+
+                        </div>
+
+                        <div class="rounded-3 bg-light p-3">
+
+                            <i class="bi bi-person-check fs-3 text-success"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+                                Pasif Müşteriler
+                            </small>
+
+                            <h2 class="fw-bold text-danger mt-2 mb-0">
+                                @ViewBag.PassiveCustomers
+                            </h2>
+
+                        </div>
+
+                        <div class="rounded-3 bg-light p-3">
+
+                            <i class="bi bi-person-x fs-3 text-danger"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <form asp-area="Admin"
+                  asp-controller="Users"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label for="search"
+                               class="form-label">
+
+                            Müşteri Ara
+
+                        </label>
+
+                        <input type="search"
+                               id="search"
+                               name="search"
+                               value="@ViewBag.Search"
+                               class="form-control"
+                               placeholder="Ad, soyad, e-posta veya telefon..." />
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label for="isActive"
+                               class="form-label">
+
+                            Üyelik Durumu
+
+                        </label>
+
+                        <select id="isActive"
+                                name="isActive"
+                                class="form-select">
+
+                            <option value="">
+                                Tüm Üyeler
+                            </option>
+
+                            <option value="true"
+                                    selected="@(selectedStatus == true)">
+
+                                Aktif
+
+                            </option>
+
+                            <option value="false"
+                                    selected="@(selectedStatus == false)">
+
+                                Pasif
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 d-flex
+                        align-items-end gap-2">
+
+                        <button type="submit"
+                                class="btn btn-success flex-grow-1">
+
+                            <i class="bi bi-search me-1"></i>
+
+                            Filtrele
+
+                        </button>
+
+                        <a asp-area="Admin"
+                           asp-controller="Users"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            Temizle
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between
+                align-items-center mb-4">
+
+                <h5 class="fw-bold mb-0">
+                    Müşteri Listesi
+                </h5>
+
+                <span class="text-muted small">
+                    @Model.Count müşteri listeleniyor
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Müşteri</th>
+                            <th>E-posta</th>
+                            <th>Telefon</th>
+                            <th>Kayıt Tarihi</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+
+                                <td colspan="6"
+                                    class="text-center py-5 text-muted">
+
+                                    <i class="bi bi-people fs-2 d-block mb-2"></i>
+
+                                    Müşteri bulunamadı.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <div class="d-flex
+                                        align-items-center gap-3">
+
+                                        <div class="rounded-circle
+                                            bg-success bg-opacity-10
+                                            text-success
+                                            d-flex align-items-center
+                                            justify-content-center
+                                            flex-shrink-0"
+                                             style="width:44px;height:44px;">
+
+                                            <i class="bi bi-person fs-5"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <div class="fw-semibold">
+
+                                                @user.FirstName @user.LastName
+
+                                            </div>
+
+                                            <small class="text-muted">
+
+                                                Müşteri #@user.Id
+
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>@user.Email</td>
+
+                                <td>
+
+                                    @(string.IsNullOrWhiteSpace(user.PhoneNumber)
+                                        ? "-"
+                                        : user.PhoneNumber)
+
+                                </td>
+
+                                <td>
+
+                                    @user.CreatedDate.AddHours(3).ToString("dd MMM yyyy", culture)
+
+                                </td>
+
+                                <td>
+
+                                    @if (user.IsActive)
+                                    {
+                                        <span class="badge rounded-pill bg-success">
+
+                                            Aktif
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-danger">
+
+                                            Pasif
+
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    <form asp-area="Admin"
+                                          asp-controller="Users"
+                                          asp-action="ToggleStatus"
+                                          method="post"
+                                          onsubmit="return confirm('Üyelik durumunu değiştirmek istediğinize emin misiniz?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@user.Id" />
+
+                                        @if (user.IsActive)
+                                        {
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+
+                                                <i class="bi bi-person-x me-1"></i>
+
+                                                Pasif Yap
+
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-success">
+
+                                                <i class="bi bi-person-check me-1"></i>
+
+                                                Aktif Yap
+
+                                            </button>
+                                        }
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

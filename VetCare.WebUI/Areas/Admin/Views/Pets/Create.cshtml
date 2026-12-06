@@ -1,0 +1,38 @@
+﻿@model VetCare.WebUI.ViewModels.PetViewModel
+
+@{
+    ViewData["Title"] = "Yeni Hasta";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Yeni Hasta</h2>
+
+        <p class="text-muted">
+            Hasta bilgilerini girerek yeni kayıt oluşturun.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-area="Admin"
+                  asp-controller="Pets"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <partial name="_PetForm"
+                         model="Model" />
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
